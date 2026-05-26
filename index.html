@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ペイフォワードキャンペーン 第2弾 | VERLiS</title>
+<meta name="description" content="VERLiS ペイフォワードキャンペーン第2弾。2026年7月1日〜9月30日。月間2,000名／3ヶ月合計6,000名。マグワリッチ美容ジェル13,600P相当を初回プレゼント。">
+<meta name="theme-color" content="#1F3927">
+<meta property="og:title" content="ペイフォワードキャンペーン 第2弾 | VERLiS">
+<meta property="og:description" content="2026年夏、成長の波をつなげる。紹介しやすい。始めやすい。続けやすい。">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Cormorant+Garamond:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+:root{
+  --bg:           #F4F0E4;          /* 全体ベース（オフホワイト寄り） */
+  --bg-soft:      #EEE7D2;
+  --bg-cream:     #FBF6E9;
+  --bg-deep:      #0F2418;          /* 濃緑の背景帯 */
+  --bg-darkleaf:  #16301F;
+
+  --g-dark:       #1F3927;
+  --g-deep:       #2E5038;
+  --g:            #3F6B4A;
+  --g-mid:        #5B8C6A;
+  --g-soft:       #8BB594;
+  --g-pale:       #D8E7D5;
+
+  --gold:         #C9A34E;
+  --gold-light:   #E8CB85;
+  --gold-deep:    #9A7726;
+  --gold-shine:   #FFE9A8;
+
+  --ink:          #1A241D;
+  --ink-soft:     #4A5A4E;
+  --ink-muted:    #8A9589;
+
+  --line:         #D6D0BC;
+  --line-soft:    #E8E2CC;
+
+  --shadow-sm:    0 2px 10px rgba(20,40,28,.08);
+  --shadow:       0 14px 38px rgba(20,40,28,.14);
+  --shadow-lg:    0 28px 64px rgba(20,40,28,.20);
+  --shadow-gold:  0 16px 36px rgba(154,119,38,.32);
+
+  --r-sm:10px;
+  --r:18px;
+  --r-lg:28px;
+
+  --serif:'Noto Serif JP','Shippori Mincho','Yu Mincho',serif;
+  --sans:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --display:'Cormorant Garamond','Noto Serif JP',serif;
+}
+
+/* ============================================================
+   RESET / BASE
+============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.02em;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:var(--g-deep);text-decoration:none}
+button{font:inherit;border:none;cursor:pointer;background:none}
+
+/* ============================================================
+   LAYOUT HELPERS
+============================================================ */
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.wrap-narrow{width:100%;max-width:780px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.section-pad{padding:clamp(48px,8vw,96px) 0}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+============================================================ */
+.progress-bar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold-shine),var(--gold));
+  background-size:200% 100%;
+  z-index:100;
+  transition:width .08s linear;
+  box-shadow:0 0 8px rgba(201,163,78,.6);
+  animation:goldShine 4s linear infinite;
+}
+@keyframes goldShine{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+
+/* ============================================================
+   HERO（セクション①：payforward-v2-05.png）
+============================================================ */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(201,163,78,.22), transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(139,181,148,.30), transparent 60%),
+    linear-gradient(165deg, #0F2418 0%, #1F3927 45%, #2E5038 100%);
+  color:#fff;
+  padding:clamp(36px,7vw,72px) 0 clamp(24px,5vw,56px);
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,233,168,.10), transparent 40%),
+    radial-gradient(circle at 0% 50%, rgba(255,233,168,.06), transparent 35%);
+  pointer-events:none;
+  animation:glowPulse 8s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{
+  0%{opacity:.7}
+  100%{opacity:1}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);
+  font-size:11px;font-weight:700;letter-spacing:.28em;
+  color:var(--gold-light);
+  padding:8px 18px;
+  border:1px solid rgba(232,203,133,.4);
+  border-radius:999px;
+  background:rgba(20,40,28,.4);
+  backdrop-filter:blur(8px);
+  margin:0 0 18px;
+  animation:floatY 4s ease-in-out infinite;
+}
+@keyframes floatY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(22px,4.6vw,38px);
+  font-weight:700;
+  line-height:1.5;
+  margin:0 0 18px;
+  letter-spacing:.04em;
+  color:#fff;
+  text-shadow:0 4px 24px rgba(0,0,0,.4);
+}
+.hero-title .hl{
+  background:linear-gradient(180deg, transparent 62%, rgba(201,163,78,.55) 62%);
+  padding:0 .12em;
+}
+.hero-image-frame{
+  position:relative;
+  margin:clamp(20px,4vw,36px) 0 clamp(20px,4vw,36px);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-lg), 0 0 0 1px rgba(232,203,133,.2);
+  transform:translateZ(0);
+}
+.hero-image-frame::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 60%, rgba(15,36,24,.18) 100%);
+  pointer-events:none;
+}
+.hero-image-frame img{width:100%;height:auto}
+
+.hero-cta-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  margin-top:clamp(20px,4vw,32px);
+}
+.cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:clamp(18px,3.4vw,22px) clamp(28px,6vw,56px);
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(16px,3vw,19px);
+  letter-spacing:.08em;
+  color:#fff;
+  background:linear-gradient(135deg, var(--g-deep) 0%, var(--g) 50%, var(--g-deep) 100%);
+  background-size:200% 200%;
+  border:1px solid rgba(232,203,133,.5);
+  border-radius:999px;
+  box-shadow:var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,.15);
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease, background-position .6s ease;
+  text-align:center;
+  min-width:min(360px, 88vw);
+}
+.cta-btn::before{
+  content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,233,168,.4), transparent);
+  transform:skewX(-20deg);
+  animation:shimmer 3.6s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%,40%{left:-120%}
+  60%,100%{left:140%}
+}
+.cta-btn::after{
+  content:"";position:absolute;inset:-2px;border-radius:999px;
+  border:1px solid rgba(232,203,133,.0);
+  transition:border-color .3s;
+  pointer-events:none;
+}
+.cta-btn:hover{transform:translateY(-2px) scale(1.01);background-position:100% 50%}
+.cta-btn:hover::after{border-color:rgba(232,203,133,.7)}
+.cta-btn:active{transform:translateY(0) scale(.99)}
+.cta-btn .arrow{
+  display:inline-block;transition:transform .3s ease;
+  font-family:var(--mono);font-weight:700;
+}
+.cta-btn:hover .arrow{transform:translateX(4px)}
+
+.scroll-hint{
+  display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(232,203,133,.7);
+  font-family:var(--mono);font-size:10px;letter-spacing:.28em;
+  margin-top:8px;
+}
+.scroll-hint::after{
+  content:"";display:block;width:1px;height:24px;
+  background:linear-gradient(180deg, var(--gold-light), transparent);
+  animation:scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  50.01%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* 浮遊する装飾粒子 */
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particles .p{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,233,168,.7), transparent 70%);
+  filter:blur(.5px);
+  animation:floatUp 12s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) scale(.4);opacity:0}
+  10%{opacity:.7}
+  90%{opacity:.7}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+/* ============================================================
+   SECTION COMMON
+============================================================ */
+.section-block{
+  position:relative;
+  padding:clamp(48px,8vw,96px) 0;
+}
+.section-block.alt{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%)}
+.section-block.deep{
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(201,163,78,.10), transparent 50%),
+    linear-gradient(180deg, var(--bg-darkleaf) 0%, var(--bg-deep) 100%);
+  color:#FBF6E9;
+}
+.section-block.deep .eyebrow{color:var(--gold-light)}
+.section-block.deep .section-title{color:#fff}
+.section-block.deep .section-sub{color:rgba(251,246,233,.78)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.26em;color:var(--g);
+  margin:0 0 14px;text-transform:uppercase;
+}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
+
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(22px,4.2vw,34px);
+  font-weight:900;
+  line-height:1.5;
+  letter-spacing:.04em;
+  color:var(--ink);
+  margin:0 0 12px;
+}
+.section-title em{font-style:normal;color:var(--g-deep)}
+.section-sub{
+  color:var(--ink-soft);
+  font-size:clamp(13.5px,1.8vw,15.5px);
+  line-height:1.95;
+  margin:0 0 28px;
+  max-width:680px;
+}
+
+/* 画像をリッチに見せるフレーム */
+.image-frame{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:#fff;
+  transform:translateZ(0);
+}
+.image-frame::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(201,163,78,.10) 0%, transparent 40%);
+  pointer-events:none;z-index:2;
+}
+.image-frame::after{
+  content:"";position:absolute;inset:0;
+  border-radius:var(--r-lg);
+  box-shadow:inset 0 0 0 1px rgba(201,163,78,.18);
+  pointer-events:none;z-index:3;
+}
+.image-frame img{width:100%;height:auto;display:block}
+
+/* セクション間の装飾セパレータ */
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;
+  padding:clamp(28px,5vw,48px) 0;
+  color:var(--gold);
+}
+.divider::before,.divider::after{
+  content:"";flex:1;max-width:140px;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider .diamond{
+  width:8px;height:8px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  box-shadow:0 0 0 4px rgba(201,163,78,.15);
+}
+
+/* ============================================================
+   BETWEEN-SECTION CTA STRIP（章ごとの誘導CTA）
+============================================================ */
+.cta-strip{
+  background:linear-gradient(135deg, var(--g-dark), var(--g-deep));
+  color:#fff;
+  padding:clamp(28px,5vw,48px) 0;
+  margin:clamp(36px,6vw,56px) 0 0;
+  position:relative;
+  overflow:hidden;
+}
+.cta-strip::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 10% 50%, rgba(201,163,78,.20), transparent 40%),
+    radial-gradient(circle at 90% 50%, rgba(139,181,148,.16), transparent 40%);
+  pointer-events:none;
+}
+.cta-strip-inner{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  text-align:center;
+}
+.cta-strip-text{
+  font-family:var(--serif);
+  font-size:clamp(15px,2.6vw,19px);
+  color:#fff;
+  letter-spacing:.04em;
+  margin:0;
+}
+.cta-strip-text strong{color:var(--gold-light);font-weight:700}
+
+/* ============================================================
+   KPI BADGE STRIP（ヒーロー下に視線を止めるバッジ）
+============================================================ */
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(8px,2vw,18px);
+  margin:clamp(20px,4vw,32px) 0 0;
+}
+@media (max-width:580px){.kpi-strip{grid-template-columns:1fr;gap:10px}}
+.kpi-card{
+  position:relative;
+  background:linear-gradient(160deg, rgba(251,246,233,.08), rgba(20,40,28,.5));
+  border:1px solid rgba(232,203,133,.3);
+  border-radius:var(--r);
+  padding:clamp(14px,2.6vw,22px) clamp(12px,2.4vw,18px);
+  text-align:center;
+  backdrop-filter:blur(8px);
+  transition:transform .3s, border-color .3s;
+}
+.kpi-card:hover{transform:translateY(-3px);border-color:rgba(232,203,133,.65)}
+.kpi-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  color:var(--gold-light);margin:0 0 6px;
+}
+.kpi-value{
+  font-family:var(--serif);
+  font-size:clamp(20px,3.4vw,28px);
+  font-weight:700;
+  color:#fff;
+  line-height:1.2;
+  letter-spacing:.02em;
+}
+.kpi-value .unit{font-size:.6em;color:var(--gold-light);font-weight:500;margin-left:2px}
+
+/* ============================================================
+   Q&A
+============================================================ */
+.qa-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.qa-item{
+  background:#fff;
+  border:1px solid var(--line-soft);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:border-color .3s, box-shadow .3s;
+}
+.qa-item:hover{border-color:var(--gold-light);box-shadow:var(--shadow-sm)}
+.qa-q{
+  display:flex;align-items:flex-start;gap:14px;
+  width:100%;
+  padding:clamp(16px,3vw,22px) clamp(18px,3.4vw,28px);
+  text-align:left;
+  font-family:var(--serif);
+  font-size:clamp(14.5px,2.2vw,16.5px);
+  font-weight:700;
+  color:var(--ink);
+  background:#fff;
+  transition:background .3s;
+}
+.qa-q:hover{background:var(--bg-cream)}
+.qa-q .qmark{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:linear-gradient(135deg, var(--g-deep), var(--g));
+  color:#fff;
+  font-family:var(--display);
+  font-size:18px;font-weight:700;
+  border-radius:50%;
+  box-shadow:0 4px 12px rgba(46,80,56,.2);
+}
+.qa-q .qtxt{flex:1;line-height:1.7}
+.qa-q .qarrow{
+  flex-shrink:0;
+  width:24px;height:24px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--g);
+  transition:transform .3s ease;
+}
+.qa-item.open .qa-q .qarrow{transform:rotate(180deg)}
+.qa-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+  background:var(--bg-cream);
+  border-top:1px solid transparent;
+}
+.qa-item.open .qa-a{
+  max-height:600px;
+  border-top-color:var(--line-soft);
+}
+.qa-a-inner{
+  padding:clamp(14px,2.6vw,20px) clamp(18px,3.4vw,28px);
+  display:flex;align-items:flex-start;gap:14px;
+  color:var(--ink-soft);
+  font-size:clamp(13.5px,2vw,15px);
+  line-height:1.9;
+}
+.qa-a .amark{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color:#fff;
+  font-family:var(--display);
+  font-size:18px;font-weight:700;
+  border-radius:50%;
+  box-shadow:0 4px 12px rgba(154,119,38,.25);
+}
+.qa-placeholder{
+  text-align:center;
+  padding:clamp(28px,5vw,44px);
+  border:1px dashed var(--line);
+  border-radius:var(--r);
+  color:var(--ink-muted);
+  font-size:14px;
+  background:var(--bg-cream);
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.site-footer{
+  background:linear-gradient(180deg, var(--bg-deep), #0A1A11);
+  color:rgba(251,246,233,.7);
+  padding:clamp(36px,6vw,56px) 0 clamp(28px,5vw,40px);
+  font-size:13px;
+  text-align:center;
+}
+.site-footer .brand{
+  font-family:var(--display);
+  font-size:24px;letter-spacing:.3em;
+  color:var(--gold-light);
+  margin:0 0 10px;
+}
+.site-footer .copy{color:rgba(251,246,233,.45);font-size:11px;letter-spacing:.1em;margin-top:14px;font-family:var(--mono)}
+
+/* ============================================================
+   SCROLL-IN ANIMATIONS
+============================================================ */
+.fade-in{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.fade-in.is-visible{opacity:1;transform:translateY(0)}
+
+.fade-in.delay-1{transition-delay:.1s}
+.fade-in.delay-2{transition-delay:.2s}
+.fade-in.delay-3{transition-delay:.3s}
+
+.zoom-in{
+  opacity:0;
+  transform:scale(.96);
+  transition:opacity 1s ease, transform 1s ease;
+}
+.zoom-in.is-visible{opacity:1;transform:scale(1)}
+
+/* セクション番号バッジ（左端の縦ライン装飾） */
+.section-rail{
+  position:absolute;left:0;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(180deg, transparent, var(--gold-light), transparent);
+  opacity:.4;
+}
+
+/* スクロール先のターゲット位置調整 */
+[id]{scroll-margin-top:24px}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .fade-in,.zoom-in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- スクロール進捗 -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ============================================================
+     HERO（添付⑤：payforward-v2-05.png）
+============================================================ -->
+<header class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="particles" aria-hidden="true">
+    <span class="p" style="left:8%;width:6px;height:6px;animation-delay:0s;animation-duration:14s"></span>
+    <span class="p" style="left:22%;width:4px;height:4px;animation-delay:3s;animation-duration:18s"></span>
+    <span class="p" style="left:38%;width:7px;height:7px;animation-delay:6s;animation-duration:12s"></span>
+    <span class="p" style="left:55%;width:5px;height:5px;animation-delay:1s;animation-duration:16s"></span>
+    <span class="p" style="left:72%;width:6px;height:6px;animation-delay:8s;animation-duration:13s"></span>
+    <span class="p" style="left:88%;width:4px;height:4px;animation-delay:4s;animation-duration:17s"></span>
+  </div>
+
+  <div class="wrap">
+    <div style="text-align:center;position:relative;z-index:2">
+      <span class="hero-eyebrow">PAY-FORWARD CAMPAIGN <span style="opacity:.5">/</span> VOL.2</span>
+      <h1 class="hero-title fade-in">
+        <span class="hl">2026年夏</span>、成長の波をつなげる<br>
+        <span style="font-size:1.15em;color:var(--gold-light)">ペイフォワードキャンペーン 第2弾</span>
+      </h1>
+
+      <!-- ヒーロー画像 -->
+      <div class="hero-image-frame zoom-in">
+        <img src="assets/payforward-v2-05.png" alt="2026年夏、成長の波をつなげる ペイフォワードキャンペーン 第2弾 ヒーロービジュアル" loading="eager">
+      </div>
+
+      <!-- KPIストリップ -->
+      <div class="kpi-strip fade-in delay-1">
+        <div class="kpi-card">
+          <p class="kpi-label">期間</p>
+          <p class="kpi-value">7/1<span class="unit">→</span>9/30</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">月間上限</p>
+          <p class="kpi-value">2,000<span class="unit">名</span></p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">3ヶ月合計</p>
+          <p class="kpi-value">6,000<span class="unit">名</span></p>
+        </div>
+      </div>
+
+      <!-- メインCTA -->
+      <div class="hero-cta-wrap fade-in delay-2">
+        <a href="#detail" class="cta-btn" id="heroCta">
+          <span>キャンペーン詳細を見る</span>
+          <span class="arrow">›</span>
+        </a>
+        <span class="scroll-hint">SCROLL</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     セクション②：第2弾の進化（添付④：payforward-v2-04.png）
+============================================================ -->
+<section class="section-block" id="evolution">
+  <div class="wrap">
+    <div class="fade-in">
+      <span class="eyebrow">WHAT'S NEW</span>
+      <h2 class="section-title">第2弾は、<em>ここが進化</em>しました</h2>
+      <p class="section-sub">
+        上限枠の拡大、初回プレゼントの一本化、化粧水定期購入による始めやすさ──<br>
+        紹介する側にも、はじめる側にも、もっと優しい設計へ。
+      </p>
+    </div>
+
+    <div class="image-frame zoom-in">
+      <img src="assets/payforward-v2-04.png" alt="第2弾の進化ポイント・申し込み後すぐにライン使い体験・縦に2人つながると報酬UP" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span class="diamond"></span></div></div>
+
+<!-- ============================================================
+     セクション③：ペイフォワード＋基本特典＋無料招待枠（添付③：payforward-v2-03.png）
+     ← 「キャンペーン詳細を見る」のジャンプ先
+============================================================ -->
+<section class="section-block deep" id="detail">
+  <div class="wrap">
+    <div class="fade-in">
+      <span class="eyebrow">CONCEPT &amp; BENEFITS</span>
+      <h2 class="section-title">「ペイフォワード」<em>──恩送りのしくみ</em></h2>
+      <p class="section-sub">
+        登録料無料、初月商品代金無料、ポイント発生・ボーナス還元あり。<br>
+        さらに「無料招待枠」を3名分、あなたから大切な方へ。
+      </p>
+    </div>
+
+    <div class="image-frame zoom-in">
+      <img src="assets/payforward-v2-03.png" alt="ペイフォワードとは・基本的な特典内容・無料招待枠の進呈" loading="lazy">
+    </div>
+
+    <div class="cta-strip">
+      <div class="cta-strip-inner wrap-narrow">
+        <p class="cta-strip-text">
+          <strong>大切な方へ、恩送りを。</strong><br>
+          続きの「ご負担いただく費用・参加資格・定員」もご確認ください。
+        </p>
+        <a href="#terms" class="cta-btn" style="min-width:min(280px,80vw);padding:14px 32px;font-size:15px">
+          <span>参加条件を見る</span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     セクション④：費用＋参加資格＋定員（添付②：payforward-v2-02.png）
+============================================================ -->
+<section class="section-block alt" id="terms">
+  <div class="wrap">
+    <div class="fade-in">
+      <span class="eyebrow">COST &amp; CONDITIONS</span>
+      <h2 class="section-title">ご負担いただく費用と<em>参加条件</em></h2>
+      <p class="section-sub">
+        初回オートシップ商品代＋送料1,100円のみ。<br>
+        最低2ヶ月以上のオートシップ継続が条件です。
+      </p>
+    </div>
+
+    <div class="image-frame zoom-in">
+      <img src="assets/payforward-v2-02.png" alt="ご負担いただく費用・参加資格について・定員に関するご案内" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"><span class="diamond"></span></div></div>
+
+<!-- ============================================================
+     セクション⑤：参加までの流れ＋ご確認事項（添付①：payforward-v2-01.png）
+============================================================ -->
+<section class="section-block" id="flow">
+  <div class="wrap">
+    <div class="fade-in">
+      <span class="eyebrow">FLOW &amp; NOTES</span>
+      <h2 class="section-title">参加までの<em>シンプル4STEP</em></h2>
+      <p class="section-sub">
+        紹介から体験スタートまで、最短で迷わず進められる流れ。<br>
+        ご案内前のチェックポイントも合わせてご確認ください。
+      </p>
+    </div>
+
+    <div class="image-frame zoom-in">
+      <img src="assets/payforward-v2-01.png" alt="参加までの流れ4STEP・ご案内前にご確認ください" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     セクション⑥：Q&A（枠だけ確保。後で質問内容を流し込む）
+============================================================ -->
+<section class="section-block deep" id="qa">
+  <div class="wrap-narrow">
+    <div class="fade-in" style="text-align:center">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">よくあるご質問</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto">
+        キャンペーン内容・参加方法に関する、よくいただくご質問をまとめました。
+      </p>
+    </div>
+
+    <div class="qa-list fade-in" id="qaList">
+      <!-- ▼ 後から流し込む質問サンプル（プレースホルダー）。実データ受領後に置き換え ▼ -->
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false">
+          <span class="qmark">Q</span>
+          <span class="qtxt">（サンプル）申し込み後、商品はいつごろ届きますか？</span>
+          <span class="qarrow">▾</span>
+        </button>
+        <div class="qa-a">
+          <div class="qa-a-inner">
+            <span class="amark">A</span>
+            <p style="margin:0">※こちらは枠サンプルです。実際の質問・回答は後ほど差し替えます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false">
+          <span class="qmark">Q</span>
+          <span class="qtxt">（サンプル）無料招待枠は誰にでも送れますか？</span>
+          <span class="qarrow">▾</span>
+        </button>
+        <div class="qa-a">
+          <div class="qa-a-inner">
+            <span class="amark">A</span>
+            <p style="margin:0">※こちらは枠サンプルです。実際の質問・回答は後ほど差し替えます。</p>
+          </div>
+        </div>
+      </div>
+      <!-- ▲ プレースホルダーここまで ▲ -->
+    </div>
+
+    <p style="text-align:center;margin-top:clamp(28px,5vw,40px)">
+      <a href="#hero" class="cta-btn" style="min-width:min(320px,86vw)">
+        <span>ページの先頭へ戻る</span>
+        <span class="arrow" style="transform:rotate(-90deg)">›</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="brand">VERLiS</p>
+    <p>ペイフォワードキャンペーン 第2弾 ／ 2026年7月1日〜9月30日</p>
+    <p class="copy">© VERLiS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SCROLL PROGRESS BAR
+============================================================ */
+(function(){
+  const bar = document.getElementById('progressBar');
+  if(!bar) return;
+  let ticking = false;
+  function update(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (scrolled / max) * 100 : 0;
+    bar.style.width = pct + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, {passive:true});
+  update();
+})();
+
+/* ============================================================
+   FADE-IN ON SCROLL（IntersectionObserver）
+============================================================ */
+(function(){
+  const targets = document.querySelectorAll('.fade-in, .zoom-in');
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(el => io.observe(el));
+})();
+
+/* ============================================================
+   Q&A アコーディオン
+============================================================ */
+(function(){
+  document.querySelectorAll('.qa-item').forEach(item => {
+    const btn = item.querySelector('.qa-q');
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+
+/* ============================================================
+   SMOOTH SCROLL（モバイルSafari対策含む）
+============================================================ */
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if(!id || id === '#') return;
+      const t = document.querySelector(id);
+      if(!t) return;
+      e.preventDefault();
+      t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
